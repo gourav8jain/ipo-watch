@@ -92,3 +92,19 @@ test('subscription parsing and name matching', () => {
   assert.equal(matchSubscription({ name: 'SFC Environmental Technologies', close: '2026-10-30' }, rows), null);
   assert.equal(matchSubscription({ name: 'Unknown Co', close: '2026-11-02' }, rows), null);
 });
+
+import { apiToIpo } from './scrape.mjs';
+test('apiToIpo maps ipowatch JSON API record (history, subscription)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const raw = JSON.parse(readFileSync(new URL('./fixtures/api-detail-closed.json', import.meta.url), 'utf8'));
+  const detail = Array.isArray(raw.data) ? raw.data[0] : raw.data;
+  const ipo = apiToIpo({ id: detail.id, slug: detail.slug, name: detail.name, type: 'SME', issueStatus: 'Closed', issuePrice: 158 }, detail, '2026-11-06');
+  assert.equal(ipo.segment, 'SME');
+  assert.equal(ipo.history[0].date, '2026-11-06');
+  assert.equal(ipo.history[0].gmp, 105);
+  assert.equal(ipo.history[0].trend, 'down');
+  assert.equal(ipo.gmp, 105);
+  assert.equal(ipo.subscription.total, 536.8);
+  assert.equal(ipo.subscription.retail, 556.1);
+  assert.equal(ipo.url, 'https://ipowatch.in/' + detail.slug);
+});

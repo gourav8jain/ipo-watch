@@ -227,7 +227,7 @@ async function mapLimit(items, limit, fn) {
   return out;
 }
 
-export async function scrape() {
+async function scrapeHtml() {
   const today = todayIST();
   const listHtml = await fetchHtml(config.source.listUrl);
   const ipos = parseList(listHtml, today);
@@ -270,6 +270,144 @@ export async function scrape() {
     errors,
     ipos,
   };
+}
+
+
+// ---------------------------------------------------------------------------
+// JSON API (ipowatch.in is now a Next.js app; tables are rendered client-side
+// from https://ipowatch.in/server/api/...). This is the primary source.
+// ---------------------------------------------------------------------------
+const API = (config.source.apiBase || 'https://ipowatch.in/server').replace(/\/$/, '');
+
+async function fetchJson(path, attempt = 1) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), config.requestTimeoutMs);
+  try {
+    const res = await fetch(`${API}${path}`, {
+      signal: ctrl.signal,
+      headers: { 'User-Agent': UA, Accept: 'application/json', 'Accept-Language': 'en-IN,en;q=0.9' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    if (attempt < 3) {
+      await new Promise((r) => setTimeout(r, 1500 * attempt));
+      return fetchJson(path, attempt + 1);
+    }
+    throw new Error(`${API}${path}: ${err.message}`);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const isoDay = (s) => (typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null);
+const num = (v) => { const n = typeof v === 'string' ? parseFloat(v.replace(/,/g, '')) : v; return Number.isFinite(n) ? n : null; };
+const trendOfPair = (cur, prev) => (prev == null || cur == null || cur === prev ? 'flat' : cur > prev ? 'up' : 'down');
+
+/** GMP history rows (latest first, one per date) from the detail record. */
+export function apiHistory(rows, today, historyDays = config.historyDays) {
+  const cutoff = addDays(today, -(historyDays - 1));
+  const byDate = new Map();
+  for (const r of [...(rows || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)))) {
+    const date = isoDay(r.date);
+    if (!date || date < cutoff || date > addDays(today, 1) || byDate.has(date)) continue;
+    byDate.set(date, { date, gmp: num(r.gmp), gainPct: null, updated: String(r.date).slice(11, 16) || null, _price: num(r.ipoPrice) });
+  }
+  const list = [...byDate.values()];
+  list.forEach((h, i) => {
+    const prev = list[i + 1];
+    h.trend = trendOfPair(h.gmp, prev?.gmp);
+    h.gainPct = h.gmp != null && h._price ? Math.round((h.gmp / h._price) * 10000) / 100 : null;
+    delete h._price;
+  });
+  return list;
+}
+
+export function apiSubscription(subs) {
+  if (!Array.isArray(subs) || !subs.length) return null;
+  const get = (re) => num(subs.find((s) => re.test(String(s.categoryName || '').toLowerCase()))?.subscriptionValue);
+  const total = get(/^total/);
+  if (total == null) return null;
+  return {
+    qib: get(/^qib/), nii: get(/^nii/), retail: get(/^retail/), total,
+    updated: subs.map((s) => s.subscriptionDate).filter(Boolean).sort().pop() || null,
+  };
+}
+
+export function apiToIpo(list, detail, today) {
+  const d = detail || {};
+  const slug = list.slug || d.slug;
+  const history = apiHistory(d.gmpHistory, today);
+  const gmp = history.find((h) => h.gmp != null)?.gmp ?? num(list.gmp) ?? num(d.gmp);
+  const price = num(list.issuePrice) ?? num(d.issuePrice);
+  const estGainPct = gmp != null && price ? Math.round((gmp / price) * 10000) / 100 : num(list.premiumPct);
+  const type = String(list.type || d.type || '');
+  return {
+    id: String(slug || list.id).replace(/-ipo-details$/, ''),
+    name: list.name || d.name,
+    url: slug ? `${config.source.baseUrl}/${slug}` : null,
+    segment: /^main/i.test(type) ? 'Mainboard' : 'SME',
+    status: list.issueStatus || d.issueStatus || null,
+    gmp,
+    trend: history.length ? history[0].trend : 'flat',
+    price,
+    estListing: gmp != null && price ? price + gmp : num(list.estPrice),
+    estGainPct,
+    dateText: list.dates || null,
+    open: isoDay(d.openDate) || parseFullDate(list.openDate),
+    close: isoDay(d.closeDate) || parseFullDate(list.closeDate),
+    listingDate: isoDay(d.listingDate) || isoDay(list.listingDate),
+    allotmentDate: isoDay(d.allotmentDate) || isoDay(list.allotmentDate),
+    details: {
+      priceBand: d.priceBand || list.priceBand || null,
+      issueSize: d.issueSize ? `₹${d.issueSize} Crores` : null,
+      issueType: d.issueType || null,
+      listingAt: Array.isArray(d.exchanges) ? d.exchanges.join(', ') : null,
+    },
+    history,
+    subscription: apiSubscription(d.subscriptions),
+  };
+}
+
+async function scrapeApi() {
+  const today = todayIST();
+  const res = await fetchJson('/api/ipo/GetIpoListing');
+  const rows = res?.data ?? res?.result;
+  if (!Array.isArray(rows) || !rows.length) throw new Error('GetIpoListing returned no IPOs');
+
+  const errors = [];
+  const ipos = await mapLimit(rows, config.detailConcurrency, async (row) => {
+    let detail = null;
+    try {
+      const r = await fetchJson(`/api/ipo/${row.id}`);
+      detail = Array.isArray(r?.data) ? r.data[0] : r?.data;
+    } catch (err) { errors.push(err.message); }
+    return apiToIpo(row, detail, today);
+  });
+
+  ipos.sort((a, b) => (a.close || '9999').localeCompare(b.close || '9999') || a.name.localeCompare(b.name));
+  return {
+    generatedAt: new Date().toISOString(),
+    today,
+    nextWorkingDay: nextWorkingDay(today),
+    holidays: [...HOLIDAYS].sort(),
+    historyDays: config.historyDays,
+    source: `${API}/api/ipo/GetIpoListing`,
+    errors,
+    ipos,
+  };
+}
+
+/** API first; fall back to the legacy HTML tables if the API ever changes/disappears. */
+export async function scrape() {
+  try {
+    return await scrapeApi();
+  } catch (apiErr) {
+    console.warn('API scrape failed (' + apiErr.message + '), trying legacy HTML…');
+    const data = await scrapeHtml();
+    data.errors.unshift('api: ' + apiErr.message);
+    return data;
+  }
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
