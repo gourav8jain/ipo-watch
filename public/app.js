@@ -43,6 +43,20 @@
     return 'flat';
   }
 
+  // ---------- freshness ----------
+  const tsOf = (iso) => { const t = Date.parse(iso || ''); return Number.isFinite(t) ? t : -Infinity; };
+  function ago(iso, precision) {
+    const t = tsOf(iso);
+    if (t === -Infinity) return '';
+    if (precision === 'day') return new Date(t).toLocaleDateString('en-IN', { timeZone: TZ, day: 'numeric', month: 'short' });
+    const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    if (m < 60 * 24) return Math.round(m / 60) + ' h ago';
+    return new Date(t).toLocaleDateString('en-IN', { timeZone: TZ, day: 'numeric', month: 'short' });
+  }
+  const clock = (iso) => new Date(iso).toLocaleTimeString('en-IN', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+
   // ---------- sparkline ----------
   function sparkline(history) {
     const pts = (history || []).filter((h) => h.gmp != null).slice().reverse(); // oldest → newest
@@ -88,10 +102,31 @@
     g.classList.add(t);
     g.innerHTML = `${esc(inr(ipo.gmp))}<span class="arrow" aria-hidden="true">${t === 'up' ? '▲' : t === 'down' ? '▼' : '•'}</span>`;
 
+    const gsrc = $('.gmp-src', node);
+    if (ipo.gmpSource) {
+      const a = ago(ipo.gmpUpdated, ipo.gmpSources?.[0]?.precision);
+      gsrc.textContent = `${ipo.gmpSource}${a ? ' · ' + a : ''}`;
+      gsrc.title = ipo.gmpUpdated ? 'Freshest quote: ' + new Date(ipo.gmpUpdated).toLocaleString('en-IN', { timeZone: TZ }) + ' IST' : '';
+    } else gsrc.remove();
+
     const gain = $('.gain', node);
     gain.textContent = pct(ipo.estGainPct);
     if (ipo.estGainPct > 0) gain.classList.add('pos'); else if (ipo.estGainPct < 0) gain.classList.add('neg');
     $('.est', node).innerHTML = `Est. listing <span class="num">${esc(inr(ipo.estListing))}</span> on <span class="num">${esc(inr(ipo.price))}</span>`;
+
+    const srcs = ipo.gmpSources || [];
+    const srcEl = $('.srcs', node);
+    if (srcs.length > 1) {
+      srcEl.hidden = false;
+      const vals = srcs.map((q) => q.gmp);
+      const spread = Math.max(...vals) - Math.min(...vals);
+      srcEl.innerHTML = `<div class="srcs-head"><span>GMP by source</span>${spread > 0 ? `<span class="srcs-spread">spread ${esc(inr(spread))}</span>` : '<span class="srcs-spread agree">all agree</span>'}</div>` +
+        srcs.map((q, i) => {
+          const a = ago(q.updated, q.precision);
+          const name = q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source)}</a>` : esc(q.source);
+          return `<div class="src-row${i === 0 ? ' fresh' : ''}"><span class="src-name">${name}${i === 0 ? ' <em>latest</em>' : ''}</span><b>${esc(inr(q.gmp))}</b><small>${esc(a || '—')}${q.precision !== 'day' && q.updated ? ' · ' + esc(clock(q.updated)) : ''}</small></div>`;
+        }).join('');
+    }
 
     const sb = ipo.subscription;
     const subsEl = $('.subs', node);
@@ -145,11 +180,12 @@
   }
   function groups() {
     const list = filtered();
-    const byGain = (a, b) => (b.estGainPct ?? -1e9) - (a.estGainPct ?? -1e9);
+    // Freshest GMP update first; ties fall back to the higher estimated gain.
+    const byFresh = (a, b) => tsOf(b.gmpUpdated) - tsOf(a.gmpUpdated) || (b.estGainPct ?? -1e9) - (a.estGainPct ?? -1e9);
     return {
-      today: list.filter((i) => i.close === state.today).sort(byGain),
-      next: list.filter((i) => i.close === state.next).sort(byGain),
-      all: list.filter((i) => i.close && i.close >= state.today && i.close <= addDays(state.today, 14)),
+      today: list.filter((i) => i.close === state.today).sort(byFresh),
+      next: list.filter((i) => i.close === state.next).sort(byFresh),
+      all: list.filter((i) => i.close && i.close >= state.today && i.close <= addDays(state.today, 14)).sort(byFresh),
     };
   }
 

@@ -1,6 +1,6 @@
 # GMP Watch
 
-Mobile-first site showing the grey market premium (GMP) of IPOs **closing today** and on the **next working day** (NSE holidays aware), with up to 14 days of day-wise GMP history per IPO. Data is scraped from [ipowatch.in](https://ipowatch.in/). A WhatsApp summary of IPOs closing today goes out at **10:00 AM IST** on market days.
+Mobile-first site showing the grey market premium (GMP) of IPOs **closing today** and on the **next working day** (NSE holidays aware), with up to 14 days of day-wise GMP history per IPO. Data comes from [ipowatch.in](https://ipowatch.in/) (its JSON API) and is cross-checked against [Stockezee](https://www.stockezee.com/ipo-gmp) and [NiftyTrader](https://www.niftytrader.in/ipo/gmp). Each IPO shows every source's quote; the most recently updated one is the headline GMP and the freshest IPOs are listed first. Extra sources live in `scripts/sources.mjs`; a source that fails is skipped and noted in `data.errors`. A WhatsApp summary of IPOs closing today goes out at **10:00 AM IST** on market days.
 
 ```
 public/                  static site (deployed as-is to GitHub Pages)

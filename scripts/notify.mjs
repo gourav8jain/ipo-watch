@@ -36,7 +36,7 @@ export function buildMessage(data, today, siteUrl) {
   const next = nextWorkingDay(today);
   const closing = data.ipos
     .filter((i) => i.close === today)
-    .sort((a, b) => (b.estGainPct ?? -1e9) - (a.estGainPct ?? -1e9));
+    .sort((a, b) => (Date.parse(b.gmpUpdated || '') || 0) - (Date.parse(a.gmpUpdated || '') || 0) || (b.estGainPct ?? -1e9) - (a.estGainPct ?? -1e9));
   const closingNext = data.ipos.filter((i) => i.close === next);
 
   const lines = [`*IPOs closing today · ${prettyDate(today)}*`];
@@ -55,6 +55,10 @@ export function buildMessage(data, today, siteUrl) {
         const sb = ipo.subscription;
         lines.push(`   Subscribed ${x(sb.total)} (QIB ${x(sb.qib)} · NII ${x(sb.nii)} · Retail ${x(sb.retail)})`);
       }
+      if ((ipo.gmpSources || []).length > 1) {
+        const at = ipo.gmpUpdated ? ` (latest: ${ipo.gmpSource}, ${new Date(ipo.gmpUpdated).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' })})` : '';
+        lines.push('   Sources: ' + ipo.gmpSources.map((q) => `${q.source} ${inr(q.gmp)}`).join(' · ') + at);
+      }
       if (trail.length) lines.push(`   ${trail.length}d GMP: ${trail.join(' › ')}`);
       else if ((ipo.history || []).length) lines.push('   GMP not quoted yet');
       if (ipo.listingDate) lines.push(`   Lists ${prettyDate(ipo.listingDate)}`);
@@ -65,7 +69,7 @@ export function buildMessage(data, today, siteUrl) {
   }
   lines.push('');
   if (siteUrl) lines.push(siteUrl);
-  lines.push('_GMP is unofficial. Source: ipowatch.in_');
+  lines.push('_GMP is unofficial. Sources: ipowatch.in, Stockezee, NiftyTrader_');
   return { text: lines.join('\n'), count: closing.length };
 }
 

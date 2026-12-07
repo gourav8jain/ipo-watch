@@ -50,8 +50,11 @@
   </main>
 
   <footer class="wrap foot">
-    <p>GMP (grey market premium) is unofficial, unregulated and changes through the day. Data from
-      <a href="https://ipowatch.in/" target="_blank" rel="noopener">ipowatch.in</a>, refreshed every 2 hours on market days. Not investment advice.</p>
+    <p>GMP (grey market premium) is unofficial, unregulated and changes through the day. Quotes are cross-checked across
+      <a href="https://ipowatch.in/" target="_blank" rel="noopener">ipowatch.in</a>,
+      <a href="https://www.stockezee.com/ipo-gmp" target="_blank" rel="noopener">Stockezee</a> and
+      <a href="https://www.niftytrader.in/ipo/gmp" target="_blank" rel="noopener">NiftyTrader</a>; the most recently updated one is shown first.
+      Refreshed every 2 hours on market days. Not investment advice.</p>
   </footer>
 
   <template id="card-tpl">
@@ -64,12 +67,14 @@
         <div class="gmp">
           <span class="gmp-label">GMP</span>
           <span class="gmp-val"></span>
+          <span class="gmp-src"></span>
         </div>
       </div>
       <div class="gain-row">
         <span class="gain"></span>
         <span class="est"></span>
       </div>
+      <div class="srcs" hidden></div>
       <div class="subs" hidden></div>
       <figure class="spark"></figure>
       <dl class="facts"></dl>

@@ -6,6 +6,7 @@
 import { load } from 'cheerio';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { fetchExtraSources, mergeSources } from './sources.mjs';
 import { fileURLToPath } from 'node:url';
 import {
   HOLIDAYS, addDays, nextWorkingDay, parseDayMonth, parseFullDate, parseRange, todayIST,
@@ -304,6 +305,9 @@ const isoDay = (s) => (typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s) ? s
 const num = (v) => { const n = typeof v === 'string' ? parseFloat(v.replace(/,/g, '')) : v; return Number.isFinite(n) ? n : null; };
 const trendOfPair = (cur, prev) => (prev == null || cur == null || cur === prev ? 'flat' : cur > prev ? 'up' : 'down');
 
+/** ipowatch stamps are naive IST (e.g. 2026-12-07T17:08:00). */
+const ipowatchStamp = (d) => (typeof d === 'string' && /T\d{2}:\d{2}/.test(d) ? new Date(d.slice(0, 19) + '+05:30').toISOString() : null);
+
 /** GMP history rows (latest first, one per date) from the detail record. */
 export function apiHistory(rows, today, historyDays = config.historyDays) {
   const cutoff = addDays(today, -(historyDays - 1));
@@ -325,6 +329,9 @@ export function apiHistory(rows, today, historyDays = config.historyDays) {
 
 export function apiSubscription(subs) {
   if (!Array.isArray(subs) || !subs.length) return null;
+  // The API returns one block per subscription day; use the latest day only.
+  const latest = subs.map((s) => s.subscriptionDate).filter(Boolean).sort().pop();
+  if (latest) subs = subs.filter((s) => s.subscriptionDate === latest);
   const get = (re) => num(subs.find((s) => re.test(String(s.categoryName || '').toLowerCase()))?.subscriptionValue);
   const total = get(/^total/);
   if (total == null) return null;
@@ -366,6 +373,11 @@ export function apiToIpo(list, detail, today) {
     },
     history,
     subscription: apiSubscription(d.subscriptions),
+    gmpSources: gmp == null ? [] : [{
+      source: 'ipowatch', gmp,
+      updated: d.gmpHistory?.length ? ipowatchStamp([...d.gmpHistory].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0].date) : null,
+      precision: 'minute', url: slug ? `${config.source.baseUrl}/${slug}` : null,
+    }],
   };
 }
 
@@ -384,6 +396,11 @@ async function scrapeApi() {
     } catch (err) { errors.push(err.message); }
     return apiToIpo(row, detail, today);
   });
+
+  // Cross-check with other GMP sites and headline the freshest quote.
+  const extra = await fetchExtraSources(config.requestTimeoutMs);
+  errors.push(...extra.errors);
+  mergeSources(ipos, extra.records, addDays(today, -3));
 
   ipos.sort((a, b) => (a.close || '9999').localeCompare(b.close || '9999') || a.name.localeCompare(b.name));
   return {

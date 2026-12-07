@@ -93,7 +93,8 @@ test('subscription parsing and name matching', () => {
   assert.equal(matchSubscription({ name: 'Unknown Co', close: '2026-11-02' }, rows), null);
 });
 
-import { apiToIpo } from './scrape.mjs';
+import { apiToIpo, apiSubscription } from './scrape.mjs';
+import { mergeSources } from './sources.mjs';
 test('apiToIpo maps ipowatch JSON API record (history, subscription)', async () => {
   const { readFileSync } = await import('node:fs');
   const raw = JSON.parse(readFileSync(new URL('./fixtures/api-detail-closed.json', import.meta.url), 'utf8'));
@@ -107,4 +108,28 @@ test('apiToIpo maps ipowatch JSON API record (history, subscription)', async () 
   assert.equal(ipo.subscription.total, 536.8);
   assert.equal(ipo.subscription.retail, 556.1);
   assert.equal(ipo.url, 'https://ipowatch.in/' + detail.slug);
+});
+
+test('apiSubscription uses the latest subscription day, not the first', () => {
+  const sub = apiSubscription([
+    { categoryName: 'Total', subscriptionDate: '2026-12-03', subscriptionValue: '0.76' },
+    { categoryName: 'Retail', subscriptionDate: '2026-12-03', subscriptionValue: '0.59' },
+    { categoryName: 'Total', subscriptionDate: '2026-12-07', subscriptionValue: '85.95' },
+    { categoryName: 'Retail', subscriptionDate: '2026-12-07', subscriptionValue: '8.28' },
+  ]);
+  assert.equal(sub.total, 85.95);
+  assert.equal(sub.retail, 8.28);
+});
+
+test('mergeSources headlines the freshest quote; ipowatch wins ties; future stamps ignored', () => {
+  const ipo = { name: 'Encube Ethicals', close: '2026-12-07', price: 657, gmp: 228, gmpSources: [{ source: 'ipowatch', gmp: 228, updated: '2026-12-07T11:38:00.000Z', precision: 'minute' }] };
+  mergeSources([ipo], [
+    { source: 'Stockezee', name: 'Encube Ethicals', close: '2026-12-07', gmp: 234, updated: '2026-12-07T13:06:05.000Z', precision: 'minute' },
+    { source: 'NiftyTrader', name: 'Encube Ethicals IPO', close: '2026-12-07', gmp: 225, updated: '2099-01-01T00:00:00+05:30', precision: 'day' },
+  ]);
+  assert.equal(ipo.gmp, 234);
+  assert.equal(ipo.gmpSource, 'Stockezee');
+  assert.equal(ipo.gmpSources.length, 3);
+  assert.equal(ipo.gmpSources.at(-1).updated, null); // future stamp dropped, ranked last
+  assert.equal(ipo.estGainPct, Math.round((234 / 657) * 10000) / 100);
 });

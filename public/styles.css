@@ -189,3 +189,15 @@ button { font: inherit; color: inherit; }
 .subs-cat b { display: block; font: 600 14px var(--mono); margin: 1px 0 4px; }
 .subs-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .subs-bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+
+/* ---- GMP source freshness / cross-check ---- */
+.gmp-src{display:block;margin-top:2px;font-size:11px;color:var(--ink-3);text-align:right;white-space:nowrap}
+.srcs{margin:10px 0 2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card-2,transparent);font-size:12.5px}
+.srcs-head{display:flex;justify-content:space-between;color:var(--ink-3);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.srcs-spread.agree{color:var(--up)}
+.src-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;padding:3px 0}
+.src-row b{font-variant-numeric:tabular-nums}
+.src-row small{color:var(--ink-3);min-width:96px;text-align:right}
+.src-row a{color:inherit;text-decoration:underline;text-decoration-color:var(--line)}
+.src-row em{font-style:normal;font-size:10px;font-weight:600;color:var(--up);margin-left:4px;text-transform:uppercase;letter-spacing:.04em}
+.src-row.fresh b{color:var(--ink)}
