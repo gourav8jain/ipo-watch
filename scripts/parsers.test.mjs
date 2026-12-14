@@ -133,3 +133,19 @@ test('mergeSources headlines the freshest quote; ipowatch wins ties; future stam
   assert.equal(ipo.gmpSources.at(-1).updated, null); // future stamp dropped, ranked last
   assert.equal(ipo.estGainPct, Math.round((234 / 657) * 10000) / 100);
 });
+
+import { stockezeeRows, parseStockezee } from './sources.mjs';
+test('stockezee compact table (keys + positional rows + dictionaries) decodes', () => {
+  const keys = ['slug', 'company_name', 'issue_type', 'status', 'gmp_updated_at', 'gmp_price', 'issue_price', 'close_date'];
+  const html = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { initialData: {
+    keys,
+    rows: [{ d: ['lalbaba-engineering-ipo', 'Lalbaba Engineering', 'Mainboard', 'Open', 0, 87, 422, '2026-12-14'] }],
+    dictionaries: { 4: ['2026-12-14T10:42:07.000000Z'] },
+  } } } })}</script>`;
+  const [r] = parseStockezee(html);
+  assert.equal(r.name, 'Lalbaba Engineering');
+  assert.equal(r.gmp, 87);            // literal number in a non-dictionary column stays as is
+  assert.equal(r.updated, '2026-12-14T10:42:07.000000Z'); // integer → dictionary value
+  assert.equal(r.close, '2026-12-14');
+  assert.equal(stockezeeRows({ props: { pageProps: {} } }), null);
+});

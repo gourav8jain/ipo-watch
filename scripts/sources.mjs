@@ -45,11 +45,33 @@ const isoDay = (s) => (typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s) ? s
 const numOrNull = (v) => { const n = typeof v === 'string' ? parseFloat(v.replace(/[₹,]/g, '')) : v; return Number.isFinite(n) ? n : null; };
 const seg = (t) => (/^main/i.test(String(t || '')) ? 'Mainboard' : 'SME');
 
+/**
+ * Stockezee ships either keyed rows, or (current) a compact table:
+ *   initialData = { keys: [col names], rows: [{ d: [values] }], dictionaries: { colIndex: [values] } }
+ * where an integer in a dictionary-backed column is an index into that column's dictionary.
+ */
+export function stockezeeRows(data) {
+  const keyed = findRows(data, ['slug', 'company_name', 'gmp_price', 'gmp_updated_at']);
+  if (keyed) return keyed;
+  const init = data?.props?.pageProps?.initialData;
+  if (!init || !Array.isArray(init.keys) || !Array.isArray(init.rows)) return null;
+  const dict = init.dictionaries || {};
+  return init.rows.map((row) => {
+    const out = {};
+    init.keys.forEach((k, i) => {
+      let v = row.d?.[i];
+      if (Number.isInteger(v) && Array.isArray(dict[i]) && v >= 0 && v < dict[i].length) v = dict[i][v];
+      out[k] = v;
+    });
+    return out;
+  });
+}
+
 /** Stockezee: rows carry gmp_price + gmp_updated_at (UTC, to the minute). */
 export function parseStockezee(html) {
-  const rows = findRows(nextData(html), ['slug', 'company_name', 'gmp_price', 'gmp_updated_at']);
-  if (!rows) throw new Error('no GMP rows found');
-  return rows.map((r) => ({
+  const rows = stockezeeRows(nextData(html));
+  if (!rows || !rows.length) throw new Error('no GMP rows found');
+  return rows.filter((r) => r.slug && r.company_name).map((r) => ({
     source: 'Stockezee',
     name: r.display_name || r.company_name,
     slug: r.slug,

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>GMP Watch · IPOs closing today</title>
-  <meta name="description" content="Grey market premium (GMP) for IPOs closing today and the next working day, with 14-day GMP history.">
+  <title>GMP Watch · IPOs with GMP 15%+</title>
+  <meta name="description" content="IPOs with grey market premium (GMP) of 15% or more, closing today, tomorrow and in the next 7 days.">
   <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1012" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -30,8 +30,8 @@
 
       <nav class="tabs" role="tablist" aria-label="Closing date">
         <button role="tab" class="tab" data-tab="today" aria-selected="true">Today <b data-count="today">–</b></button>
-        <button role="tab" class="tab" data-tab="next" aria-selected="false"><span data-label="next">Next day</span> <b data-count="next">–</b></button>
-        <button role="tab" class="tab" data-tab="all" aria-selected="false">14 days <b data-count="all">–</b></button>
+        <button role="tab" class="tab" data-tab="tomorrow" aria-selected="false">Tomorrow <b data-count="tomorrow">–</b></button>
+        <button role="tab" class="tab" data-tab="week" aria-selected="false">Next 7 days <b data-count="week">–</b></button>
       </nav>
       <div class="chips" role="group" aria-label="Segment">
         <button class="chip" data-seg="all" aria-pressed="true">All</button>
@@ -44,6 +44,7 @@
   <main class="wrap">
     <div id="notice" class="notice" hidden></div>
     <h1 class="section-title" id="section-title">Closing today</h1>
+    <p class="filter-note">Showing only IPOs with GMP of 15% or more, by closing date</p>
     <section id="list" class="list" aria-live="polite">
       <div class="skeleton"></div><div class="skeleton"></div>
     </section>

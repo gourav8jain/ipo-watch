@@ -5,7 +5,8 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  const state = { data: null, tab: 'today', seg: 'all', today: null, next: null };
+  const MIN_GAIN = 15; // show only IPOs whose GMP is at least this % of the issue price
+  const state = { data: null, tab: 'today', seg: 'all', today: null, tomorrow: null };
 
   try {
     const saved = JSON.parse(localStorage.getItem('gmpwatch:prefs') || '{}');
@@ -94,7 +95,8 @@
     $('.seg', node).textContent = ipo.segment;
     const st = $('.status', node);
     if (ipo.close === state.today) { st.textContent = 'Closes today'; st.classList.add('closing'); }
-    else if (ipo.close === state.next) { st.textContent = 'Closes ' + fmt(ipo.close, { weekday: 'short' }); st.classList.add('closing'); }
+    else if (ipo.close === state.tomorrow) { st.textContent = 'Closes tomorrow'; st.classList.add('closing'); }
+    else if (ipo.close) { st.textContent = 'Closes ' + fmt(ipo.close, { weekday: 'short', day: 'numeric', month: 'short' }); st.classList.add('closing'); }
     else { st.textContent = ipo.status || '—'; st.classList.add((ipo.status || '').toLowerCase()); }
 
     const t = trendOf(ipo);
@@ -175,7 +177,7 @@
 
   // ---------- render ----------
   function filtered() {
-    const all = state.data?.ipos || [];
+    const all = (state.data?.ipos || []).filter((i) => i.estGainPct != null && i.estGainPct >= MIN_GAIN);
     return state.seg === 'all' ? all : all.filter((i) => i.segment === state.seg);
   }
   function groups() {
@@ -184,24 +186,23 @@
     const byFresh = (a, b) => tsOf(b.gmpUpdated) - tsOf(a.gmpUpdated) || (b.estGainPct ?? -1e9) - (a.estGainPct ?? -1e9);
     return {
       today: list.filter((i) => i.close === state.today).sort(byFresh),
-      next: list.filter((i) => i.close === state.next).sort(byFresh),
-      all: list.filter((i) => i.close && i.close >= state.today && i.close <= addDays(state.today, 14)).sort(byFresh),
+      tomorrow: list.filter((i) => i.close === state.tomorrow).sort(byFresh),
+      week: list.filter((i) => i.close && i.close >= state.today && i.close <= addDays(state.today, 7)).sort(byFresh),
     };
   }
 
   function render() {
     if (!state.data) return;
     const g = groups();
-    for (const k of ['today', 'next', 'all']) $(`[data-count="${k}"]`).textContent = g[k].length;
-    $('[data-label="next"]').textContent = fmt(state.next, { weekday: 'short', day: 'numeric' });
+    for (const k of ['today', 'tomorrow', 'week']) $(`[data-count="${k}"]`).textContent = g[k].length;
 
     $$('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
     $$('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.seg === state.seg)));
 
     const titles = {
       today: `Closing today · ${fmt(state.today)}`,
-      next: `Closing next working day · ${fmt(state.next)}`,
-      all: `Closing in the next 14 days · till ${fmt(addDays(state.today, 14), { day: 'numeric', month: 'short' })}`,
+      tomorrow: `Closing tomorrow · ${fmt(state.tomorrow)}`,
+      week: `Closing in the next 7 days · till ${fmt(addDays(state.today, 7), { day: 'numeric', month: 'short' })}`,
     };
     $('#section-title').textContent = titles[state.tab];
 
@@ -215,8 +216,9 @@
       const nextClose = upcoming[0]?.close;
       const n = upcoming.filter((i) => i.close === nextClose).length;
       list.classList.remove('grid-2');
-      list.innerHTML = `<div class="empty-state"><strong>No IPOs ${state.tab === 'today' ? 'close today' : state.tab === 'all' ? 'close in the next 14 days' : 'close on ' + esc(fmt(state.next))}</strong>
-        ${nextClose ? `Next close: ${esc(fmt(nextClose))} · ${n} IPO${n > 1 ? 's' : ''}<br><button type="button" data-goto="all">See next 14 days</button>` : 'Nothing scheduled right now.'}</div>`;
+      const when = state.tab === 'today' ? 'close today' : state.tab === 'tomorrow' ? 'close tomorrow' : 'close in the next 7 days';
+      list.innerHTML = `<div class="empty-state"><strong>No IPOs with GMP ≥ ${MIN_GAIN}% ${when}</strong>
+        ${nextClose ? `Next one: ${esc(fmt(nextClose))} · ${n} IPO${n > 1 ? 's' : ''}${state.tab !== 'week' && nextClose <= addDays(state.today, 7) ? '<br><button type="button" data-goto="week">See next 7 days</button>' : ''}` : 'Nothing matches right now.'}</div>`;
       return;
     }
     const frag = document.createDocumentFragment();
@@ -247,7 +249,7 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       state.data = await res.json();
       state.today = istToday();
-      state.next = nextWorkingDay(state.today, new Set(state.data.holidays || []));
+      state.tomorrow = addDays(state.today, 1);
       setUpdated();
       render();
     } catch (err) {
@@ -276,6 +278,7 @@
   load().then(() => {
     if (!state.data) return;
     const g = groups();
-    if (!g.today.length && g.next.length) { state.tab = 'next'; render(); }
+    const first = ['today', 'tomorrow', 'week'].find((k) => g[k].length);
+    if (first && first !== state.tab) { state.tab = first; render(); }
   });
 })();
