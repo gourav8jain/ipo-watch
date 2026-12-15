@@ -4,8 +4,10 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every 2 hours, 09:00–21:00 IST (03:30–15:30 UTC), every day
-    - cron: '30 3-15/2 * * *'
+    # Every 5 minutes (GitHub's minimum), 08:30–21:30 IST on weekdays (03:00–15:59 UTC)
+    - cron: '*/5 3-15 * * 1-5'
+    # Weekends: every 2 hours is plenty
+    - cron: '30 3-15/2 * * 0,6'
   workflow_dispatch:
 
 permissions:
@@ -31,6 +33,7 @@ jobs:
       - run: npm ci
 
       - run: npm test
+        if: github.event_name != 'schedule' # keep the 5-minute refresh fast
 
       - name: Scrape ipowatch.in
         id: scrape

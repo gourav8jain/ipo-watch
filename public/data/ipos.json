@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T11:22:30.544Z",
-  "today": "2026-12-14",
-  "nextWorkingDay": "2026-12-15",
+  "generatedAt": "2026-12-15T05:37:03.252Z",
+  "today": "2026-12-15",
+  "nextWorkingDay": "2026-12-16",
   "holidays": [
     "2026-01-15",
     "2026-01-26",
@@ -25,408 +25,13 @@
   "errors": [],
   "ipos": [
     {
-      "id": "mehta-hitech-industries",
-      "name": "Mehta Hitech",
-      "url": "https://ipowatch.in/mehta-hitech-industries-ipo-details",
-      "segment": "Mainboard",
-      "status": "Closed",
-      "gmp": 24,
-      "trend": "up",
-      "price": 240,
-      "estListing": 264,
-      "estGainPct": 10,
-      "dateText": "8 Dec 2026 – 10 Dec 2026",
-      "open": "2026-12-08",
-      "close": "2026-12-10",
-      "listingDate": "2026-12-15",
-      "allotmentDate": "2026-12-11",
-      "details": {
-        "priceBand": "₹225.00 - ₹240.00",
-        "issueSize": "₹153.50 Crores",
-        "issueType": "Book-Building IPO",
-        "listingAt": "BSE & NSE"
-      },
-      "history": [
-        {
-          "date": "2026-12-14",
-          "gmp": 24,
-          "gainPct": 10,
-          "updated": "16:35",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-12",
-          "gmp": 23,
-          "gainPct": 9.58,
-          "updated": "17:00",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-11",
-          "gmp": 21,
-          "gainPct": 8.75,
-          "updated": "17:20",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-10",
-          "gmp": 23,
-          "gainPct": 9.58,
-          "updated": "17:10",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-09",
-          "gmp": 25,
-          "gainPct": 10.42,
-          "updated": "16:38",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-08",
-          "gmp": 26,
-          "gainPct": 10.83,
-          "updated": "17:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-07",
-          "gmp": 27,
-          "gainPct": 11.25,
-          "updated": "17:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-05",
-          "gmp": 30,
-          "gainPct": 12.5,
-          "updated": "13:00",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-04",
-          "gmp": 27,
-          "gainPct": 11.25,
-          "updated": "15:10",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-03",
-          "gmp": 24,
-          "gainPct": 10,
-          "updated": "17:14",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-02",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "22:32",
-          "trend": "flat"
-        }
-      ],
-      "subscription": {
-        "qib": 65.14,
-        "nii": 227.89,
-        "retail": 35.18,
-        "total": 82.91,
-        "updated": "2026-12-10"
-      },
-      "gmpSources": [
-        {
-          "source": "ipowatch",
-          "gmp": 24,
-          "updated": "2026-12-14T11:05:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/mehta-hitech-industries-ipo-details"
-        },
-        {
-          "source": "Stockezee",
-          "gmp": 26,
-          "updated": "2026-12-14T10:42:06.000000Z",
-          "precision": "minute",
-          "url": "https://www.stockezee.com/ipo/mehta-hitech-industries-ipo"
-        },
-        {
-          "source": "NiftyTrader",
-          "gmp": 25,
-          "updated": "2026-12-08T00:00:00+05:30",
-          "precision": "day",
-          "url": "https://www.niftytrader.in/ipo/mehta-hitech-industries-ipo"
-        }
-      ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T11:05:00.000Z"
-    },
-    {
-      "id": "milestone-gears",
-      "name": "Milestone Gears",
-      "url": "https://ipowatch.in/milestone-gears-ipo-details",
-      "segment": "Mainboard",
-      "status": "Closed",
-      "gmp": 8,
-      "trend": "up",
-      "price": 222,
-      "estListing": 230,
-      "estGainPct": 3.6,
-      "dateText": "8 Dec 2026 – 10 Dec 2026",
-      "open": "2026-12-08",
-      "close": "2026-12-10",
-      "listingDate": "2026-12-15",
-      "allotmentDate": "2026-12-11",
-      "details": {
-        "priceBand": "₹211.00 - ₹222.00",
-        "issueSize": "₹975.00 Crores",
-        "issueType": "Book-Building IPO",
-        "listingAt": "BSE & NSE"
-      },
-      "history": [
-        {
-          "date": "2026-12-14",
-          "gmp": 8,
-          "gainPct": 3.6,
-          "updated": "16:35",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-12",
-          "gmp": 0.5,
-          "gainPct": 0.23,
-          "updated": "17:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-11",
-          "gmp": 1,
-          "gainPct": 0.45,
-          "updated": "17:20",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-10",
-          "gmp": 1.5,
-          "gainPct": 0.68,
-          "updated": "17:09",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-09",
-          "gmp": 5,
-          "gainPct": 2.25,
-          "updated": "16:38",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-08",
-          "gmp": 5,
-          "gainPct": 2.25,
-          "updated": "17:00",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-07",
-          "gmp": 4,
-          "gainPct": 1.8,
-          "updated": "17:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-05",
-          "gmp": 10,
-          "gainPct": 4.5,
-          "updated": "13:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-04",
-          "gmp": 13,
-          "gainPct": 5.86,
-          "updated": "17:05",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-03",
-          "gmp": 21,
-          "gainPct": 9.46,
-          "updated": "17:15",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-02",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "10:53",
-          "trend": "flat"
-        }
-      ],
-      "subscription": {
-        "qib": 2.72,
-        "nii": 0.29,
-        "retail": 0.33,
-        "total": 1,
-        "updated": "2026-12-10"
-      },
-      "gmpSources": [
-        {
-          "source": "ipowatch",
-          "gmp": 8,
-          "updated": "2026-12-14T11:05:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/milestone-gears-ipo-details"
-        },
-        {
-          "source": "Stockezee",
-          "gmp": 8,
-          "updated": "2026-12-14T10:42:05.000000Z",
-          "precision": "minute",
-          "url": "https://www.stockezee.com/ipo/milestone-gears-ipo"
-        },
-        {
-          "source": "NiftyTrader",
-          "gmp": 5,
-          "updated": "2026-12-08T00:00:00+05:30",
-          "precision": "day",
-          "url": "https://www.niftytrader.in/ipo/milestone-gears-ipo"
-        }
-      ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T11:05:00.000Z"
-    },
-    {
-      "id": "mother-agri-food",
-      "name": "Mother Agri Food",
-      "url": "https://ipowatch.in/mother-agri-food-ipo-details",
-      "segment": "SME",
-      "status": "Closed",
-      "gmp": 0,
-      "trend": "flat",
-      "price": 42,
-      "estListing": 42,
-      "estGainPct": 0,
-      "dateText": "8 Dec 2026 – 10 Dec 2026",
-      "open": "2026-12-08",
-      "close": "2026-12-10",
-      "listingDate": "2026-12-15",
-      "allotmentDate": "2026-12-11",
-      "details": {
-        "priceBand": "₹40.00 - ₹42.00",
-        "issueSize": "₹26.57 Crores",
-        "issueType": "Book-Building IPO",
-        "listingAt": "BSE"
-      },
-      "history": [
-        {
-          "date": "2026-12-14",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "16:35",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-12",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-11",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:20",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-10",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:09",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-09",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "16:38",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-08",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-07",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-05",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "13:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-04",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:05",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-03",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:14",
-          "trend": "flat"
-        }
-      ],
-      "subscription": {
-        "qib": 1.8,
-        "nii": 7.51,
-        "retail": 3.45,
-        "total": 3.87,
-        "updated": "2026-12-10"
-      },
-      "gmpSources": [
-        {
-          "source": "ipowatch",
-          "gmp": 0,
-          "updated": "2026-12-14T11:05:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/mother-agri-food-ipo-details"
-        },
-        {
-          "source": "Stockezee",
-          "gmp": 0,
-          "updated": "2026-12-14T10:42:09.000000Z",
-          "precision": "minute",
-          "url": "https://www.stockezee.com/ipo/mother-agri-food-sme-ipo"
-        },
-        {
-          "source": "NiftyTrader",
-          "gmp": 0,
-          "updated": "2026-12-08T00:00:00+05:30",
-          "precision": "day",
-          "url": "https://www.niftytrader.in/ipo/mother-agri-food-ipo"
-        }
-      ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T11:05:00.000Z"
-    },
-    {
       "id": "aditya-creative-ornaments",
       "name": "Aditya Creative Ornaments",
       "url": "https://ipowatch.in/aditya-creative-ornaments-ipo-details",
       "segment": "SME",
       "status": "Closed",
       "gmp": 0.5,
-      "trend": "down",
+      "trend": "flat",
       "price": 106,
       "estListing": 106.5,
       "estGainPct": 0.47,
@@ -437,103 +42,19 @@
       "allotmentDate": "2026-12-14",
       "details": {
         "priceBand": "₹101.00 - ₹106.00",
-        "issueSize": "₹55.08 Crores",
-        "issueType": "Book-Building IPO",
-        "listingAt": "NSE"
+        "issueSize": null,
+        "issueType": null,
+        "listingAt": null
       },
-      "history": [
-        {
-          "date": "2026-12-14",
-          "gmp": 0.5,
-          "gainPct": 0.47,
-          "updated": "13:20",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-12",
-          "gmp": 1.5,
-          "gainPct": 1.42,
-          "updated": "17:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-11",
-          "gmp": 2,
-          "gainPct": 1.89,
-          "updated": "17:21",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-10",
-          "gmp": 2,
-          "gainPct": 1.89,
-          "updated": "17:08",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-09",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "16:38",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-08",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-07",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-05",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "13:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-04",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:05",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-03",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:09",
-          "trend": "flat"
-        }
-      ],
-      "subscription": {
-        "qib": 2.25,
-        "nii": 1.61,
-        "retail": 0.84,
-        "total": 1.31,
-        "updated": "2026-12-11"
-      },
+      "history": [],
+      "subscription": null,
       "gmpSources": [
         {
           "source": "Stockezee",
           "gmp": 0.5,
-          "updated": "2026-12-14T10:42:10.000000Z",
+          "updated": "2026-12-15T04:42:11.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/aditya-creative-ornaments-sme-ipo"
-        },
-        {
-          "source": "ipowatch",
-          "gmp": 0.5,
-          "updated": "2026-12-14T07:50:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/aditya-creative-ornaments-ipo-details"
         },
         {
           "source": "NiftyTrader",
@@ -541,10 +62,17 @@
           "updated": "2026-12-08T00:00:00+05:30",
           "precision": "day",
           "url": "https://www.niftytrader.in/ipo/aditya-creative-ornaments-ipo"
+        },
+        {
+          "source": "ipowatch",
+          "gmp": 0.5,
+          "updated": null,
+          "precision": "minute",
+          "url": "https://ipowatch.in/aditya-creative-ornaments-ipo-details"
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:10.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:11.000000Z"
     },
     {
       "id": "incred-holdings",
@@ -552,11 +80,11 @@
       "url": "https://ipowatch.in/incred-holdings-ipo-details",
       "segment": "Mainboard",
       "status": "Closed",
-      "gmp": 0.6,
-      "trend": "down",
+      "gmp": 0.5,
+      "trend": "flat",
       "price": 130,
-      "estListing": 130.6,
-      "estGainPct": 0.46,
+      "estListing": 130.5,
+      "estGainPct": 0.38,
       "dateText": "9 Dec 2026 – 11 Dec 2026",
       "open": "2026-12-09",
       "close": "2026-12-11",
@@ -564,101 +92,17 @@
       "allotmentDate": "2026-12-14",
       "details": {
         "priceBand": "₹123.00 - ₹130.00",
-        "issueSize": "₹1494.05 Crores",
-        "issueType": "Book-Building IPO",
-        "listingAt": "BSE & NSE"
+        "issueSize": null,
+        "issueType": null,
+        "listingAt": null
       },
-      "history": [
-        {
-          "date": "2026-12-14",
-          "gmp": 0.6,
-          "gainPct": 0.46,
-          "updated": "16:36",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-12",
-          "gmp": 0.85,
-          "gainPct": 0.65,
-          "updated": "17:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-11",
-          "gmp": 2,
-          "gainPct": 1.54,
-          "updated": "17:20",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-10",
-          "gmp": 2,
-          "gainPct": 1.54,
-          "updated": "17:08",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-09",
-          "gmp": 2,
-          "gainPct": 1.54,
-          "updated": "16:40",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-08",
-          "gmp": 2,
-          "gainPct": 1.54,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-07",
-          "gmp": 2,
-          "gainPct": 1.54,
-          "updated": "17:02",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-05",
-          "gmp": 4,
-          "gainPct": 3.08,
-          "updated": "13:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-04",
-          "gmp": 5,
-          "gainPct": 3.85,
-          "updated": "17:05",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-03",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:14",
-          "trend": "flat"
-        }
-      ],
-      "subscription": {
-        "qib": 13.05,
-        "nii": 1.77,
-        "retail": 0.87,
-        "total": 4.4,
-        "updated": "2026-12-11"
-      },
+      "history": [],
+      "subscription": null,
       "gmpSources": [
-        {
-          "source": "ipowatch",
-          "gmp": 0.6,
-          "updated": "2026-12-14T11:06:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/incred-holdings-ipo-details"
-        },
         {
           "source": "Stockezee",
           "gmp": 0.5,
-          "updated": "2026-12-14T10:42:07.000000Z",
+          "updated": "2026-12-15T04:42:07.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/incred-holdings-ipo"
         },
@@ -668,10 +112,17 @@
           "updated": "2026-12-08T00:00:00+05:30",
           "precision": "day",
           "url": "https://www.niftytrader.in/ipo/incred-holdings-ipo"
+        },
+        {
+          "source": "ipowatch",
+          "gmp": 0.5,
+          "updated": null,
+          "precision": "minute",
+          "url": "https://ipowatch.in/incred-holdings-ipo-details"
         }
       ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T11:06:00.000Z"
+      "gmpSource": "Stockezee",
+      "gmpUpdated": "2026-12-15T04:42:07.000000Z"
     },
     {
       "id": "sobo-films",
@@ -691,94 +142,17 @@
       "allotmentDate": "2026-12-14",
       "details": {
         "priceBand": "₹81.00",
-        "issueSize": "₹27.80 Crores",
-        "issueType": "Fixed-Price IPO",
-        "listingAt": "BSE"
+        "issueSize": null,
+        "issueType": null,
+        "listingAt": null
       },
-      "history": [
-        {
-          "date": "2026-12-14",
-          "gmp": 1,
-          "gainPct": 1.23,
-          "updated": "16:35",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-12",
-          "gmp": 1,
-          "gainPct": 1.23,
-          "updated": "17:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-11",
-          "gmp": 8,
-          "gainPct": 9.88,
-          "updated": "17:20",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-10",
-          "gmp": 12,
-          "gainPct": 14.81,
-          "updated": "17:06",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-09",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "16:38",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-08",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-07",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-05",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "13:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-04",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:05",
-          "trend": "flat"
-        }
-      ],
-      "subscription": {
-        "qib": null,
-        "nii": 0.45,
-        "retail": 2.54,
-        "total": 1.5,
-        "updated": "2026-12-11"
-      },
+      "history": [],
+      "subscription": null,
       "gmpSources": [
-        {
-          "source": "ipowatch",
-          "gmp": 1,
-          "updated": "2026-12-14T11:05:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/sobo-films-ipo-details"
-        },
         {
           "source": "Stockezee",
           "gmp": 1,
-          "updated": "2026-12-14T10:42:10.000000Z",
+          "updated": "2026-12-15T04:42:12.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/sobo-films-holdings-sme-ipo"
         },
@@ -788,10 +162,17 @@
           "updated": "2026-12-08T00:00:00+05:30",
           "precision": "day",
           "url": "https://www.niftytrader.in/ipo/sobo-films-holdings-ipo"
+        },
+        {
+          "source": "ipowatch",
+          "gmp": 1,
+          "updated": null,
+          "precision": "minute",
+          "url": "https://ipowatch.in/sobo-films-ipo-details"
         }
       ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T11:05:00.000Z"
+      "gmpSource": "Stockezee",
+      "gmpUpdated": "2026-12-15T04:42:12.000000Z"
     },
     {
       "id": "veritas-finance",
@@ -811,94 +192,17 @@
       "allotmentDate": "2026-12-14",
       "details": {
         "priceBand": "₹333.00 - ₹351.00",
-        "issueSize": "₹1183.57 Crores",
-        "issueType": "Book-Building IPO",
-        "listingAt": "BSE & NSE"
+        "issueSize": null,
+        "issueType": null,
+        "listingAt": null
       },
-      "history": [
-        {
-          "date": "2026-12-14",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "16:36",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-12",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:00",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-11",
-          "gmp": 2,
-          "gainPct": 0.57,
-          "updated": "17:20",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-10",
-          "gmp": 3,
-          "gainPct": 0.85,
-          "updated": "17:07",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-09",
-          "gmp": 4,
-          "gainPct": 1.14,
-          "updated": "16:40",
-          "trend": "down"
-        },
-        {
-          "date": "2026-12-08",
-          "gmp": 5,
-          "gainPct": 1.42,
-          "updated": "17:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-07",
-          "gmp": 5,
-          "gainPct": 1.42,
-          "updated": "17:00",
-          "trend": "up"
-        },
-        {
-          "date": "2026-12-05",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "13:00",
-          "trend": "flat"
-        },
-        {
-          "date": "2026-12-04",
-          "gmp": 0,
-          "gainPct": 0,
-          "updated": "17:05",
-          "trend": "flat"
-        }
-      ],
-      "subscription": {
-        "qib": 3.07,
-        "nii": 0.53,
-        "retail": 0.16,
-        "total": 1.06,
-        "updated": "2026-12-11"
-      },
+      "history": [],
+      "subscription": null,
       "gmpSources": [
-        {
-          "source": "ipowatch",
-          "gmp": 0,
-          "updated": "2026-12-14T11:06:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/veritas-finance-ipo-details"
-        },
         {
           "source": "Stockezee",
           "gmp": 0,
-          "updated": "2026-12-14T10:42:07.000000Z",
+          "updated": "2026-12-15T04:42:07.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/veritas-finance-ipo"
         },
@@ -908,22 +212,29 @@
           "updated": "2026-12-08T00:00:00+05:30",
           "precision": "day",
           "url": "https://www.niftytrader.in/ipo/veritas-finance-ipo"
+        },
+        {
+          "source": "ipowatch",
+          "gmp": 0,
+          "updated": null,
+          "precision": "minute",
+          "url": "https://ipowatch.in/veritas-finance-ipo-details"
         }
       ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T11:06:00.000Z"
+      "gmpSource": "Stockezee",
+      "gmpUpdated": "2026-12-15T04:42:07.000000Z"
     },
     {
       "id": "lalbaba-engineering",
       "name": "Lalbaba Engineering",
       "url": "https://ipowatch.in/lalbaba-engineering-ipo-details",
       "segment": "Mainboard",
-      "status": "Open",
-      "gmp": 87,
-      "trend": "flat",
+      "status": "Closed",
+      "gmp": 97,
+      "trend": "up",
       "price": 422,
-      "estListing": 509,
-      "estGainPct": 20.62,
+      "estListing": 519,
+      "estGainPct": 22.99,
       "dateText": "10 Dec 2026 – 14 Dec 2026",
       "open": "2026-12-10",
       "close": "2026-12-14",
@@ -937,10 +248,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 97,
+          "gainPct": 22.99,
+          "updated": "08:05",
+          "trend": "up"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 82,
           "gainPct": 19.43,
-          "updated": "13:20",
+          "updated": "17:32",
           "trend": "flat"
         },
         {
@@ -994,24 +312,24 @@
         }
       ],
       "subscription": {
-        "qib": 133.39,
-        "nii": 66.49,
-        "retail": 14.25,
-        "total": 59.49,
+        "qib": 141.11,
+        "nii": 67.08,
+        "retail": 16.04,
+        "total": 62.71,
         "updated": "2026-12-14"
       },
       "gmpSources": [
         {
           "source": "Stockezee",
-          "gmp": 87,
-          "updated": "2026-12-14T10:42:07.000000Z",
+          "gmp": 97,
+          "updated": "2026-12-15T04:42:08.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/lalbaba-engineering-ipo"
         },
         {
           "source": "ipowatch",
-          "gmp": 82,
-          "updated": "2026-12-14T07:50:00.000Z",
+          "gmp": 97,
+          "updated": "2026-12-15T02:35:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/lalbaba-engineering-ipo-details"
         },
@@ -1024,19 +342,19 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:07.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:08.000000Z"
     },
     {
       "id": "social-worth-technologies",
       "name": "Social Worth Technologies",
       "url": "https://ipowatch.in/social-worth-technologies-ipo-details",
       "segment": "Mainboard",
-      "status": "Open",
-      "gmp": 1.75,
-      "trend": "up",
+      "status": "Closed",
+      "gmp": 2.25,
+      "trend": "down",
       "price": 179,
-      "estListing": 180.75,
-      "estGainPct": 0.98,
+      "estListing": 181.25,
+      "estGainPct": 1.26,
       "dateText": "10 Dec 2026 – 14 Dec 2026",
       "open": "2026-12-10",
       "close": "2026-12-14",
@@ -1050,10 +368,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 2.25,
+          "gainPct": 1.26,
+          "updated": "08:05",
+          "trend": "down"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 5,
           "gainPct": 2.79,
-          "updated": "13:20",
+          "updated": "17:32",
           "trend": "up"
         },
         {
@@ -1100,24 +425,24 @@
         }
       ],
       "subscription": {
-        "qib": 7.15,
-        "nii": 2.13,
-        "retail": 0.4,
-        "total": 2.68,
+        "qib": 7.37,
+        "nii": 2.15,
+        "retail": 0.6,
+        "total": 2.85,
         "updated": "2026-12-14"
       },
       "gmpSources": [
         {
           "source": "Stockezee",
-          "gmp": 1.75,
-          "updated": "2026-12-14T10:42:07.000000Z",
+          "gmp": 2.25,
+          "updated": "2026-12-15T04:42:08.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/social-worth-technologies-ipo"
         },
         {
           "source": "ipowatch",
-          "gmp": 5,
-          "updated": "2026-12-14T07:50:00.000Z",
+          "gmp": 2.25,
+          "updated": "2026-12-15T02:35:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/social-worth-technologies-ipo-details"
         },
@@ -1130,7 +455,7 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:07.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:08.000000Z"
     },
     {
       "id": "atomberg-technologies",
@@ -1138,11 +463,11 @@
       "url": "https://ipowatch.in/atomberg-technologies-ipo-details",
       "segment": "Mainboard",
       "status": "Open",
-      "gmp": 58,
-      "trend": "up",
+      "gmp": 52,
+      "trend": "down",
       "price": 127,
-      "estListing": 185,
-      "estGainPct": 45.67,
+      "estListing": 179,
+      "estGainPct": 40.94,
       "dateText": "11 Dec 2026 – 15 Dec 2026",
       "open": "2026-12-11",
       "close": "2026-12-15",
@@ -1156,10 +481,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 52,
+          "gainPct": 40.94,
+          "updated": "08:06",
+          "trend": "down"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 62,
           "gainPct": 48.82,
-          "updated": "13:25",
+          "updated": "17:32",
           "trend": "up"
         },
         {
@@ -1206,24 +538,24 @@
         }
       ],
       "subscription": {
-        "qib": 1.56,
-        "nii": 34.97,
-        "retail": 28.35,
-        "total": 18.41,
+        "qib": 1.58,
+        "nii": 39.37,
+        "retail": 30.38,
+        "total": 20.31,
         "updated": "2026-12-14"
       },
       "gmpSources": [
         {
           "source": "Stockezee",
-          "gmp": 58,
-          "updated": "2026-12-14T10:42:07.000000Z",
+          "gmp": 52,
+          "updated": "2026-12-15T04:42:08.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/atomberg-technologies-ipo"
         },
         {
           "source": "ipowatch",
-          "gmp": 62,
-          "updated": "2026-12-14T07:55:00.000Z",
+          "gmp": 52,
+          "updated": "2026-12-15T02:36:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/atomberg-technologies-ipo-details"
         },
@@ -1236,7 +568,7 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:07.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:08.000000Z"
     },
     {
       "id": "govindah-nutrition",
@@ -1244,11 +576,11 @@
       "url": "https://ipowatch.in/govindah-nutrition-ipo-details",
       "segment": "SME",
       "status": "Open",
-      "gmp": 34,
+      "gmp": 25,
       "trend": "up",
       "price": 178,
-      "estListing": 212,
-      "estGainPct": 19.1,
+      "estListing": 203,
+      "estGainPct": 14.04,
       "dateText": "11 Dec 2026 – 15 Dec 2026",
       "open": "2026-12-11",
       "close": "2026-12-15",
@@ -1262,10 +594,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 34,
+          "gainPct": 19.1,
+          "updated": "08:06",
+          "trend": "up"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 33,
           "gainPct": 18.54,
-          "updated": "13:35",
+          "updated": "17:30",
           "trend": "up"
         },
         {
@@ -1306,23 +645,23 @@
       ],
       "subscription": {
         "qib": 2.88,
-        "nii": 1.35,
-        "retail": 0.3,
-        "total": 0.59,
+        "nii": 1.56,
+        "retail": 0.39,
+        "total": 0.71,
         "updated": "2026-12-14"
       },
       "gmpSources": [
         {
           "source": "Stockezee",
-          "gmp": 34,
-          "updated": "2026-12-14T10:42:10.000000Z",
+          "gmp": 25,
+          "updated": "2026-12-15T04:42:12.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/govindah-nutrition-sme-ipo"
         },
         {
           "source": "ipowatch",
-          "gmp": 33,
-          "updated": "2026-12-14T08:05:00.000Z",
+          "gmp": 34,
+          "updated": "2026-12-15T02:36:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/govindah-nutrition-ipo-details"
         },
@@ -1335,7 +674,7 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:10.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:12.000000Z"
     },
     {
       "id": "oravel-stays",
@@ -1343,11 +682,11 @@
       "url": "https://ipowatch.in/oravel-stays-ipo-details",
       "segment": "Mainboard",
       "status": "Open",
-      "gmp": 0.5,
+      "gmp": 0.2,
       "trend": "down",
       "price": 13,
-      "estListing": 13.5,
-      "estGainPct": 3.85,
+      "estListing": 13.2,
+      "estGainPct": 1.54,
       "dateText": "11 Dec 2026 – 15 Dec 2026",
       "open": "2026-12-11",
       "close": "2026-12-15",
@@ -1361,10 +700,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 0.25,
+          "gainPct": 1.92,
+          "updated": "08:06",
+          "trend": "down"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0.5,
           "gainPct": 3.85,
-          "updated": "16:38",
+          "updated": "17:32",
           "trend": "down"
         },
         {
@@ -1411,26 +757,26 @@
         }
       ],
       "subscription": {
-        "qib": 0.77,
-        "nii": 0.37,
-        "retail": 1.34,
-        "total": 0.77,
+        "qib": 0.89,
+        "nii": 0.44,
+        "retail": 1.44,
+        "total": 0.87,
         "updated": "2026-12-14"
       },
       "gmpSources": [
         {
-          "source": "ipowatch",
-          "gmp": 0.5,
-          "updated": "2026-12-14T11:08:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/oravel-stays-ipo-details"
-        },
-        {
           "source": "Stockezee",
-          "gmp": 0.3,
-          "updated": "2026-12-14T10:42:07.000000Z",
+          "gmp": 0.2,
+          "updated": "2026-12-15T04:42:08.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/oravel-stays-ltd-oyo-ipo"
+        },
+        {
+          "source": "ipowatch",
+          "gmp": 0.25,
+          "updated": "2026-12-15T02:36:00.000Z",
+          "precision": "minute",
+          "url": "https://ipowatch.in/oravel-stays-ipo-details"
         },
         {
           "source": "NiftyTrader",
@@ -1440,15 +786,15 @@
           "url": "https://www.niftytrader.in/ipo/oravel-stays-oyo-ipo"
         }
       ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T11:08:00.000Z"
+      "gmpSource": "Stockezee",
+      "gmpUpdated": "2026-12-15T04:42:08.000000Z"
     },
     {
       "id": "alps-digital-devices",
       "name": "Alps Digital Devices",
       "url": "https://ipowatch.in/alps-digital-devices-ipo-details",
       "segment": "SME",
-      "status": "Upcoming",
+      "status": "Open",
       "gmp": 0,
       "trend": "flat",
       "price": 118,
@@ -1467,10 +813,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 0,
+          "gainPct": 0,
+          "updated": "08:07",
+          "trend": "flat"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
           "gainPct": 0,
-          "updated": "13:25",
+          "updated": "17:30",
           "trend": "flat"
         },
         {
@@ -1500,14 +853,14 @@
         {
           "source": "Stockezee",
           "gmp": 0,
-          "updated": "2026-12-14T10:42:11.000000Z",
+          "updated": "2026-12-15T04:42:12.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/alps-digital-devices-sme-ipo"
         },
         {
           "source": "ipowatch",
           "gmp": 0,
-          "updated": "2026-12-14T07:55:00.000Z",
+          "updated": "2026-12-15T02:37:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/alps-digital-devices-ipo-details"
         },
@@ -1520,19 +873,19 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:11.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:12.000000Z"
     },
     {
       "id": "dasra-healthcare",
       "name": "Dasra Healthcare ",
       "url": "https://ipowatch.in/dasra-healthcare-ipo-details",
       "segment": "SME",
-      "status": "Upcoming",
-      "gmp": 11,
-      "trend": "flat",
+      "status": "Open",
+      "gmp": 25,
+      "trend": "up",
       "price": 194,
-      "estListing": 205,
-      "estGainPct": 5.67,
+      "estListing": 219,
+      "estGainPct": 12.89,
       "dateText": "15 Dec 2026 – 17 Dec 2026",
       "open": "2026-12-15",
       "close": "2026-12-17",
@@ -1546,10 +899,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 25,
+          "gainPct": 12.89,
+          "updated": "08:08",
+          "trend": "up"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
           "gainPct": 0,
-          "updated": "13:27",
+          "updated": "17:30",
           "trend": "flat"
         },
         {
@@ -1578,15 +938,15 @@
       "gmpSources": [
         {
           "source": "Stockezee",
-          "gmp": 11,
-          "updated": "2026-12-14T10:42:11.000000Z",
+          "gmp": 25,
+          "updated": "2026-12-15T04:42:12.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/dasra-healthcare-sme-ipo"
         },
         {
           "source": "ipowatch",
-          "gmp": 0,
-          "updated": "2026-12-14T07:57:00.000Z",
+          "gmp": 25,
+          "updated": "2026-12-15T02:38:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/dasra-healthcare-ipo-details"
         },
@@ -1599,14 +959,14 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:11.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:12.000000Z"
     },
     {
       "id": "meta-tech-ventures",
       "name": "Meta Tech Ventures  ",
       "url": "https://ipowatch.in/meta-tech-ventures-ipo-details",
       "segment": "SME",
-      "status": "Upcoming",
+      "status": "Open",
       "gmp": 0,
       "trend": "flat",
       "price": 77,
@@ -1625,10 +985,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 0,
+          "gainPct": 0,
+          "updated": "08:07",
+          "trend": "flat"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
           "gainPct": 0,
-          "updated": "13:25",
+          "updated": "17:30",
           "trend": "flat"
         },
         {
@@ -1653,19 +1020,25 @@
           "trend": "flat"
         }
       ],
-      "subscription": null,
+      "subscription": {
+        "qib": null,
+        "nii": 0.04,
+        "retail": 0.12,
+        "total": 0.08,
+        "updated": "2026-12-15"
+      },
       "gmpSources": [
         {
           "source": "Stockezee",
           "gmp": 0,
-          "updated": "2026-12-14T10:42:11.000000Z",
+          "updated": "2026-12-15T04:42:12.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/meta-tech-ventures-sme-ipo"
         },
         {
           "source": "ipowatch",
           "gmp": 0,
-          "updated": "2026-12-14T07:55:00.000Z",
+          "updated": "2026-12-15T02:37:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/meta-tech-ventures-ipo-details"
         },
@@ -1678,14 +1051,14 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:11.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:12.000000Z"
     },
     {
       "id": "paptech-corp",
       "name": "Paptech Corp",
       "url": "https://ipowatch.in/paptech-corp-ipo-details",
       "segment": "SME",
-      "status": "Upcoming",
+      "status": "Open",
       "gmp": 0,
       "trend": "flat",
       "price": 100,
@@ -1704,10 +1077,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 0,
+          "gainPct": 0,
+          "updated": "08:07",
+          "trend": "flat"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
           "gainPct": 0,
-          "updated": "16:40",
+          "updated": "17:30",
           "trend": "flat"
         },
         {
@@ -1728,18 +1108,18 @@
       "subscription": null,
       "gmpSources": [
         {
-          "source": "ipowatch",
-          "gmp": 0,
-          "updated": "2026-12-14T11:10:00.000Z",
-          "precision": "minute",
-          "url": "https://ipowatch.in/paptech-corp-ipo-details"
-        },
-        {
           "source": "Stockezee",
           "gmp": 0,
-          "updated": "2026-12-14T10:42:11.000000Z",
+          "updated": "2026-12-15T04:42:12.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/paptech-corp-sme-ipo"
+        },
+        {
+          "source": "ipowatch",
+          "gmp": 0,
+          "updated": "2026-12-15T02:37:00.000Z",
+          "precision": "minute",
+          "url": "https://ipowatch.in/paptech-corp-ipo-details"
         },
         {
           "source": "NiftyTrader",
@@ -1749,8 +1129,8 @@
           "url": "https://www.niftytrader.in/ipo/paptech-corp-ipo"
         }
       ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T11:10:00.000Z"
+      "gmpSource": "Stockezee",
+      "gmpUpdated": "2026-12-15T04:42:12.000000Z"
     },
     {
       "id": "sillverton-industries",
@@ -1758,11 +1138,11 @@
       "url": "https://ipowatch.in/sillverton-industries-ipo-details",
       "segment": "Mainboard",
       "status": "Upcoming",
-      "gmp": 5,
+      "gmp": 9,
       "trend": "down",
       "price": 72,
-      "estListing": 77,
-      "estGainPct": 6.94,
+      "estListing": 81,
+      "estGainPct": 12.5,
       "dateText": "16 Dec 2026 – 18 Dec 2026",
       "open": "2026-12-16",
       "close": "2026-12-18",
@@ -1779,7 +1159,7 @@
           "date": "2026-12-14",
           "gmp": 7,
           "gainPct": 9.72,
-          "updated": "13:28",
+          "updated": "17:29",
           "trend": "down"
         },
         {
@@ -1801,15 +1181,15 @@
       "gmpSources": [
         {
           "source": "Stockezee",
-          "gmp": 5,
-          "updated": "2026-12-14T10:42:08.000000Z",
+          "gmp": 9,
+          "updated": "2026-12-15T04:42:09.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/sillverton-industries-ipo"
         },
         {
           "source": "ipowatch",
           "gmp": 7,
-          "updated": "2026-12-14T07:58:00.000Z",
+          "updated": "2026-12-14T11:59:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/sillverton-industries-ipo-details"
         },
@@ -1822,7 +1202,7 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:08.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:09.000000Z"
     },
     {
       "id": "svatantra-microfin",
@@ -1830,11 +1210,11 @@
       "url": "https://ipowatch.in/svatantra-microfin-ipo-details",
       "segment": "Mainboard",
       "status": "Upcoming",
-      "gmp": 9,
-      "trend": "up",
+      "gmp": 5,
+      "trend": "down",
       "price": 110,
-      "estListing": 119,
-      "estGainPct": 8.18,
+      "estListing": 115,
+      "estGainPct": 4.55,
       "dateText": "16 Dec 2026 – 18 Dec 2026",
       "open": "2026-12-16",
       "close": "2026-12-18",
@@ -1848,10 +1228,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 5,
+          "gainPct": 4.55,
+          "updated": "08:08",
+          "trend": "down"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 8,
           "gainPct": 7.27,
-          "updated": "13:27",
+          "updated": "17:30",
           "trend": "up"
         },
         {
@@ -1887,15 +1274,15 @@
       "gmpSources": [
         {
           "source": "Stockezee",
-          "gmp": 9,
-          "updated": "2026-12-14T10:42:07.000000Z",
+          "gmp": 5,
+          "updated": "2026-12-15T04:42:08.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/svatantra-microfin-ipo"
         },
         {
           "source": "ipowatch",
-          "gmp": 8,
-          "updated": "2026-12-14T07:57:00.000Z",
+          "gmp": 5,
+          "updated": "2026-12-15T02:38:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/svatantra-microfin-ipo-details"
         },
@@ -1908,7 +1295,7 @@
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:07.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:08.000000Z"
     },
     {
       "id": "appl-containers",
@@ -1916,11 +1303,11 @@
       "url": "https://ipowatch.in/appl-containers-ipo-details",
       "segment": "Mainboard",
       "status": "Upcoming",
-      "gmp": 18,
+      "gmp": 24,
       "trend": "up",
       "price": 819,
-      "estListing": 837,
-      "estGainPct": 2.2,
+      "estListing": 843,
+      "estGainPct": 2.93,
       "dateText": "17 Dec 2026 – 21 Dec 2026",
       "open": "2026-12-17",
       "close": "2026-12-21",
@@ -1934,10 +1321,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 24,
+          "gainPct": 2.93,
+          "updated": "08:13",
+          "trend": "up"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 17,
           "gainPct": 2.08,
-          "updated": "13:29",
+          "updated": "17:28",
           "trend": "up"
         },
         {
@@ -1959,21 +1353,21 @@
       "gmpSources": [
         {
           "source": "Stockezee",
-          "gmp": 18,
-          "updated": "2026-12-14T10:42:09.000000Z",
+          "gmp": 24,
+          "updated": "2026-12-15T04:42:10.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/appl-containers-ipo"
         },
         {
           "source": "ipowatch",
-          "gmp": 17,
-          "updated": "2026-12-14T07:59:00.000Z",
+          "gmp": 24,
+          "updated": "2026-12-15T02:43:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/appl-containers-ipo-details"
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:09.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:10.000000Z"
     },
     {
       "id": "carlsberg-india",
@@ -1981,11 +1375,11 @@
       "url": "https://ipowatch.in/carlsberg-india-ipo-details",
       "segment": "Mainboard",
       "status": "Upcoming",
-      "gmp": 120,
+      "gmp": 98,
       "trend": "down",
       "price": 425,
-      "estListing": 545,
-      "estGainPct": 28.24,
+      "estListing": 523,
+      "estGainPct": 23.06,
       "dateText": "17 Dec 2026 – 21 Dec 2026",
       "open": "2026-12-17",
       "close": "2026-12-21",
@@ -1999,10 +1393,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 99,
+          "gainPct": 23.29,
+          "updated": "08:12",
+          "trend": "down"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 120,
           "gainPct": 28.24,
-          "updated": "13:28",
+          "updated": "17:29",
           "trend": "down"
         },
         {
@@ -2044,15 +1445,29 @@
       "subscription": null,
       "gmpSources": [
         {
+          "source": "Stockezee",
+          "gmp": 98,
+          "updated": "2026-12-15T04:42:11.000000Z",
+          "precision": "minute",
+          "url": "https://www.stockezee.com/ipo/carlsberg-india-ipo"
+        },
+        {
           "source": "ipowatch",
-          "gmp": 120,
-          "updated": "2026-12-14T07:58:00.000Z",
+          "gmp": 99,
+          "updated": "2026-12-15T02:42:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/carlsberg-india-ipo-details"
+        },
+        {
+          "source": "NiftyTrader",
+          "gmp": 125,
+          "updated": "2026-12-14T00:00:00+05:30",
+          "precision": "day",
+          "url": "https://www.niftytrader.in/ipo/carlsberg-india-ipo"
         }
       ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T07:58:00.000Z"
+      "gmpSource": "Stockezee",
+      "gmpUpdated": "2026-12-15T04:42:11.000000Z"
     },
     {
       "id": "harit-industries",
@@ -2078,10 +1493,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 0,
+          "gainPct": 0,
+          "updated": "08:12",
+          "trend": "flat"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
           "gainPct": 0,
-          "updated": "13:29",
+          "updated": "17:29",
           "trend": "flat"
         }
       ],
@@ -2090,20 +1512,20 @@
         {
           "source": "Stockezee",
           "gmp": 0,
-          "updated": "2026-12-14T10:42:11.000000Z",
+          "updated": "2026-12-15T04:42:12.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/harit-industries-ipo-sme-ipo"
         },
         {
           "source": "ipowatch",
           "gmp": 0,
-          "updated": "2026-12-14T07:59:00.000Z",
+          "updated": "2026-12-15T02:42:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/harit-industries-ipo-details"
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:11.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:12.000000Z"
     },
     {
       "id": "hotel-polo-towers",
@@ -2129,10 +1551,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 0,
+          "gainPct": 0,
+          "updated": "08:11",
+          "trend": "flat"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
           "gainPct": 0,
-          "updated": "13:30",
+          "updated": "17:28",
           "trend": "flat"
         },
         {
@@ -2153,15 +1582,22 @@
       "subscription": null,
       "gmpSources": [
         {
+          "source": "Stockezee",
+          "gmp": 0,
+          "updated": "2026-12-15T04:42:11.000000Z",
+          "precision": "minute",
+          "url": "https://www.stockezee.com/ipo/hotel-polo-towers-ipo"
+        },
+        {
           "source": "ipowatch",
           "gmp": 0,
-          "updated": "2026-12-14T08:00:00.000Z",
+          "updated": "2026-12-15T02:41:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/hotel-polo-towers-ipo-details"
         }
       ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T08:00:00.000Z"
+      "gmpSource": "Stockezee",
+      "gmpUpdated": "2026-12-15T04:42:11.000000Z"
     },
     {
       "id": "ujin-pharma",
@@ -2169,11 +1605,11 @@
       "url": "https://ipowatch.in/ujin-pharma-ipo-details",
       "segment": "Mainboard",
       "status": "Upcoming",
-      "gmp": 0,
-      "trend": "flat",
+      "gmp": 5,
+      "trend": "up",
       "price": 153,
-      "estListing": 153,
-      "estGainPct": 0,
+      "estListing": 158,
+      "estGainPct": 3.27,
       "dateText": "17 Dec 2026 – 21 Dec 2026",
       "open": "2026-12-17",
       "close": "2026-12-21",
@@ -2187,10 +1623,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 5,
+          "gainPct": 3.27,
+          "updated": "08:13",
+          "trend": "up"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
           "gainPct": 0,
-          "updated": "13:29",
+          "updated": "17:29",
           "trend": "flat"
         },
         {
@@ -2204,15 +1647,22 @@
       "subscription": null,
       "gmpSources": [
         {
+          "source": "Stockezee",
+          "gmp": 5,
+          "updated": "2026-12-15T04:42:11.000000Z",
+          "precision": "minute",
+          "url": "https://www.stockezee.com/ipo/ujin-pharma-ipo"
+        },
+        {
           "source": "ipowatch",
-          "gmp": 0,
-          "updated": "2026-12-14T07:59:00.000Z",
+          "gmp": 5,
+          "updated": "2026-12-15T02:43:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/ujin-pharma-ipo-details"
         }
       ],
-      "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T07:59:00.000Z"
+      "gmpSource": "Stockezee",
+      "gmpUpdated": "2026-12-15T04:42:11.000000Z"
     },
     {
       "id": "anjali-labtech",
@@ -2220,55 +1670,62 @@
       "url": "https://ipowatch.in/anjali-labtech-ipo-details",
       "segment": "Mainboard",
       "status": "Upcoming",
-      "gmp": 0,
-      "trend": "flat",
-      "price": 0,
-      "estListing": 0,
-      "estGainPct": 0,
+      "gmp": 210,
+      "trend": "up",
+      "price": 539,
+      "estListing": 749,
+      "estGainPct": 38.96,
       "dateText": "18 Dec 2026 – 22 Dec 2026",
       "open": "2026-12-18",
       "close": "2026-12-22",
       "listingDate": "2026-12-28",
       "allotmentDate": "2026-12-23",
       "details": {
-        "priceBand": "TBA",
-        "issueSize": "₹1225.00 Crores",
+        "priceBand": "₹512.00 - ₹539.00",
+        "issueSize": "₹1100.00 Crores",
         "issueType": "Book-Building IPO",
         "listingAt": "BSE & NSE"
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 210,
+          "gainPct": 38.96,
+          "updated": "08:13",
+          "trend": "up"
+        },
+        {
           "date": "2026-12-14",
-          "gmp": 0,
-          "gainPct": null,
-          "updated": "13:30",
-          "trend": "flat"
+          "gmp": 200,
+          "gainPct": 37.11,
+          "updated": "17:25",
+          "trend": "up"
         },
         {
           "date": "2026-12-12",
           "gmp": 0,
-          "gainPct": null,
+          "gainPct": 0,
           "updated": "16:56",
           "trend": "flat"
         },
         {
           "date": "2026-12-11",
           "gmp": 0,
-          "gainPct": null,
+          "gainPct": 0,
           "updated": "17:25",
           "trend": "flat"
         },
         {
           "date": "2026-12-10",
           "gmp": 0,
-          "gainPct": null,
+          "gainPct": 0,
           "updated": "07:42",
           "trend": "flat"
         },
         {
           "date": "2026-12-09",
           "gmp": 0,
-          "gainPct": null,
+          "gainPct": 0,
           "updated": "17:24",
           "trend": "flat"
         }
@@ -2277,14 +1734,14 @@
       "gmpSources": [
         {
           "source": "ipowatch",
-          "gmp": 0,
-          "updated": "2026-12-14T08:00:00.000Z",
+          "gmp": 210,
+          "updated": "2026-12-15T02:43:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/anjali-labtech-ipo-details"
         }
       ],
       "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T08:00:00.000Z"
+      "gmpUpdated": "2026-12-15T02:43:00.000Z"
     },
     {
       "id": "apar-advertisers",
@@ -2310,10 +1767,17 @@
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 0,
+          "gainPct": 0,
+          "updated": "08:14",
+          "trend": "flat"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
           "gainPct": 0,
-          "updated": "13:30",
+          "updated": "17:28",
           "trend": "flat"
         }
       ],
@@ -2322,20 +1786,20 @@
         {
           "source": "Stockezee",
           "gmp": 0,
-          "updated": "2026-12-14T10:42:11.000000Z",
+          "updated": "2026-12-15T04:42:12.000000Z",
           "precision": "minute",
           "url": "https://www.stockezee.com/ipo/apar-advertisers-ipo-sme-ipo"
         },
         {
           "source": "ipowatch",
           "gmp": 0,
-          "updated": "2026-12-14T08:00:00.000Z",
+          "updated": "2026-12-15T02:44:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/apar-advertisers-ipo-details"
         }
       ],
       "gmpSource": "Stockezee",
-      "gmpUpdated": "2026-12-14T10:42:11.000000Z"
+      "gmpUpdated": "2026-12-15T04:42:12.000000Z"
     },
     {
       "id": "ndr-invit-trust",
@@ -2345,8 +1809,8 @@
       "status": "Upcoming",
       "gmp": 0,
       "trend": "flat",
-      "price": 0,
-      "estListing": 0,
+      "price": 145,
+      "estListing": 145,
       "estGainPct": 0,
       "dateText": "18 Dec 2026 – 22 Dec 2026",
       "open": "2026-12-18",
@@ -2354,30 +1818,37 @@
       "listingDate": "2026-12-31",
       "allotmentDate": "2026-12-28",
       "details": {
-        "priceBand": "TBA",
+        "priceBand": "₹144.00 - ₹145.00",
         "issueSize": "₹750.00 Crores",
         "issueType": "Book-Building IPO",
         "listingAt": "BSE & NSE"
       },
       "history": [
         {
+          "date": "2026-12-15",
+          "gmp": 0,
+          "gainPct": 0,
+          "updated": "08:14",
+          "trend": "flat"
+        },
+        {
           "date": "2026-12-14",
           "gmp": 0,
-          "gainPct": null,
-          "updated": "13:30",
+          "gainPct": 0,
+          "updated": "17:25",
           "trend": "flat"
         },
         {
           "date": "2026-12-12",
           "gmp": 0,
-          "gainPct": null,
+          "gainPct": 0,
           "updated": "16:56",
           "trend": "flat"
         },
         {
           "date": "2026-12-11",
           "gmp": 0,
-          "gainPct": null,
+          "gainPct": 0,
           "updated": "17:25",
           "trend": "flat"
         }
@@ -2387,13 +1858,13 @@
         {
           "source": "ipowatch",
           "gmp": 0,
-          "updated": "2026-12-14T08:00:00.000Z",
+          "updated": "2026-12-15T02:44:00.000Z",
           "precision": "minute",
           "url": "https://ipowatch.in/ndr-invit-trust-ipo-details"
         }
       ],
       "gmpSource": "ipowatch",
-      "gmpUpdated": "2026-12-14T08:00:00.000Z"
+      "gmpUpdated": "2026-12-15T02:44:00.000Z"
     },
     {
       "id": "hindustan-coca-cola",

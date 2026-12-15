@@ -388,8 +388,11 @@ async function scrapeApi() {
   if (!Array.isArray(rows) || !rows.length) throw new Error('GetIpoListing returned no IPOs');
 
   const errors = [];
+  const staleBefore = addDays(today, -3);
   const ipos = await mapLimit(rows, config.detailConcurrency, async (row) => {
     let detail = null;
+    const closed = parseFullDate(row.closeDate);
+    if (closed && closed < staleBefore) return apiToIpo(row, null, today); // long closed: skip the detail call
     try {
       const r = await fetchJson(`/api/ipo/${row.id}`);
       detail = Array.isArray(r?.data) ? r.data[0] : r?.data;

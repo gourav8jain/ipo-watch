@@ -241,18 +241,21 @@
     } else notice.hidden = true;
   }
 
-  async function load(manual = false) {
+  async function load(manual = false, background = false) {
     const btn = $('#refresh');
-    btn.classList.add('spin');
+    if (!background) btn.classList.add('spin');
     try {
       const res = await fetch(`data/ipos.json?t=${Math.floor(Date.now() / 300000)}`, { cache: manual ? 'reload' : 'default' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      state.data = await res.json();
+      const fresh = await res.json();
+      if (background && state.data && fresh.generatedAt === state.data.generatedAt) { setUpdated(); render(); return; } // nothing new; just refresh the "x min ago" labels
+      state.data = fresh;
       state.today = istToday();
       state.tomorrow = addDays(state.today, 1);
       setUpdated();
       render();
     } catch (err) {
+      if (background) return; // keep showing what we have; try again next tick
       $('#list').innerHTML = `<div class="empty-state"><strong>Couldn't load GMP data</strong>${esc(err.message)}<br><button type="button" id="retry">Try again</button></div>`;
     } finally {
       btn.classList.remove('spin');
@@ -273,6 +276,11 @@
     if (go) { state.tab = go.dataset.goto; render(); return; }
     if (e.target.closest('#refresh') || e.target.closest('#retry')) load(true);
   });
+
+  // Pull the latest published data every 5 minutes, and straight away when the tab becomes visible again.
+  const REFRESH_MS = 5 * 60 * 1000;
+  setInterval(() => { if (!document.hidden) load(false, true); }, REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.data && Date.now() - Date.parse(state.data.generatedAt) > REFRESH_MS) load(false, true); });
 
   // Auto-select the most useful tab on first load
   load().then(() => {
