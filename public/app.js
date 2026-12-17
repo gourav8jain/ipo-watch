@@ -8,10 +8,6 @@
   const MIN_GAIN = 15; // show only IPOs whose GMP is at least this % of the issue price
   const state = { data: null, tab: 'today', seg: 'all', today: null, tomorrow: null };
 
-  try {
-    const saved = JSON.parse(localStorage.getItem('gmpwatch:prefs') || '{}');
-    if (saved.seg) state.seg = saved.seg;
-  } catch { /* storage unavailable */ }
 
   // ---------- date helpers (IST, ISO strings) ----------
   const istToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -177,8 +173,8 @@
 
   // ---------- render ----------
   function filtered() {
-    const all = (state.data?.ipos || []).filter((i) => i.estGainPct != null && i.estGainPct >= MIN_GAIN);
-    return state.seg === 'all' ? all : all.filter((i) => i.segment === state.seg);
+    // Mainboard only (no SME), and only IPOs at or above the GMP threshold.
+    return (state.data?.ipos || []).filter((i) => i.segment === 'Mainboard' && i.estGainPct != null && i.estGainPct >= MIN_GAIN);
   }
   function groups() {
     const list = filtered();
@@ -197,7 +193,6 @@
     for (const k of ['today', 'tomorrow', 'week']) $(`[data-count="${k}"]`).textContent = g[k].length;
 
     $$('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
-    $$('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.seg === state.seg)));
 
     const titles = {
       today: `Closing today · ${fmt(state.today)}`,
@@ -217,7 +212,7 @@
       const n = upcoming.filter((i) => i.close === nextClose).length;
       list.classList.remove('grid-2');
       const when = state.tab === 'today' ? 'close today' : state.tab === 'tomorrow' ? 'close tomorrow' : 'close in the next 7 days';
-      list.innerHTML = `<div class="empty-state"><strong>No IPOs with GMP ≥ ${MIN_GAIN}% ${when}</strong>
+      list.innerHTML = `<div class="empty-state"><strong>No Mainboard IPOs with GMP ≥ ${MIN_GAIN}% ${when}</strong>
         ${nextClose ? `Next one: ${esc(fmt(nextClose))} · ${n} IPO${n > 1 ? 's' : ''}${state.tab !== 'week' && nextClose <= addDays(state.today, 7) ? '<br><button type="button" data-goto="week">See next 7 days</button>' : ''}` : 'Nothing matches right now.'}</div>`;
       return;
     }
@@ -266,12 +261,6 @@
   document.addEventListener('click', (e) => {
     const tab = e.target.closest('.tab');
     if (tab) { state.tab = tab.dataset.tab; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    const chip = e.target.closest('.chip');
-    if (chip) {
-      state.seg = chip.dataset.seg;
-      try { localStorage.setItem('gmpwatch:prefs', JSON.stringify({ seg: state.seg })); } catch { /* ignore */ }
-      render(); return;
-    }
     const go = e.target.closest('[data-goto]');
     if (go) { state.tab = go.dataset.goto; render(); return; }
     if (e.target.closest('#refresh') || e.target.closest('#retry')) load(true);

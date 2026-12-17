@@ -69,7 +69,7 @@ export function buildMessage(data, today, siteUrl) {
   }
   lines.push('');
   if (siteUrl) lines.push(siteUrl);
-  lines.push('_GMP is unofficial. Sources: ipowatch.in, Stockezee, NiftyTrader_');
+  lines.push('_GMP is unofficial. Sources: ipowatch.in, Stockezee_');
   return { text: lines.join('\n'), count: closing.length };
 }
 

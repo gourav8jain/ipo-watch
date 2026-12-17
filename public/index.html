@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GMP Watch · IPOs with GMP 15%+</title>
-  <meta name="description" content="IPOs with grey market premium (GMP) of 15% or more, closing today, tomorrow and in the next 7 days.">
+  <meta name="description" content="Mainboard IPOs with grey market premium (GMP) of 15% or more, closing today, tomorrow and in the next 7 days.">
   <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1012" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -33,18 +33,13 @@
         <button role="tab" class="tab" data-tab="tomorrow" aria-selected="false">Tomorrow <b data-count="tomorrow">–</b></button>
         <button role="tab" class="tab" data-tab="week" aria-selected="false">Next 7 days <b data-count="week">–</b></button>
       </nav>
-      <div class="chips" role="group" aria-label="Segment">
-        <button class="chip" data-seg="all" aria-pressed="true">All</button>
-        <button class="chip" data-seg="Mainboard" aria-pressed="false">Mainboard</button>
-        <button class="chip" data-seg="SME" aria-pressed="false">SME</button>
-      </div>
     </div>
   </header>
 
   <main class="wrap">
     <div id="notice" class="notice" hidden></div>
     <h1 class="section-title" id="section-title">Closing today</h1>
-    <p class="filter-note">Showing only IPOs with GMP of 15% or more, by closing date</p>
+    <p class="filter-note">Mainboard IPOs only (no SME) with GMP of 15% or more, by closing date</p>
     <section id="list" class="list" aria-live="polite">
       <div class="skeleton"></div><div class="skeleton"></div>
     </section>
@@ -52,9 +47,8 @@
 
   <footer class="wrap foot">
     <p>GMP (grey market premium) is unofficial, unregulated and changes through the day. Quotes are cross-checked across
-      <a href="https://ipowatch.in/" target="_blank" rel="noopener">ipowatch.in</a>,
-      <a href="https://www.stockezee.com/ipo-gmp" target="_blank" rel="noopener">Stockezee</a> and
-      <a href="https://www.niftytrader.in/ipo/gmp" target="_blank" rel="noopener">NiftyTrader</a>; the most recently updated one is shown first.
+      <a href="https://ipowatch.in/" target="_blank" rel="noopener">ipowatch.in</a> and
+      <a href="https://www.stockezee.com/ipo-gmp" target="_blank" rel="noopener">Stockezee</a>; the most recently updated one is shown first.
       Data refreshes about every 5 minutes on market days, and this page checks for new data every 5 minutes. Not investment advice.</p>
   </footer>
 

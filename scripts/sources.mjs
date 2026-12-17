@@ -109,7 +109,8 @@ export function parseNiftyTrader(html) {
 
 export const SOURCES = [
   { name: 'Stockezee', url: 'https://www.stockezee.com/ipo-gmp', parse: parseStockezee },
-  { name: 'NiftyTrader', url: 'https://www.niftytrader.in/ipo/gmp', parse: parseNiftyTrader },
+  // NiftyTrader (parseNiftyTrader) is not listed: its page is now rebranded and serves the same data as
+  // Stockezee (same quotes and timestamps), so it is no longer an independent cross-check.
 ];
 
 /** Fetch every extra source; returns { records, errors }. */
